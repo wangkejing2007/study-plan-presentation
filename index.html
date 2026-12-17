@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>讀書計畫撰寫指南簡報</title>
+<style>
+:root{
+--bg:#E9ECE6; --bg2:#DDE3DA; --surface:#FFFFFF; --surface2:#F2F3EF;
+--ink:#14201B; --ink2:#3D4A44; --muted:#6B7A72; --line:#CBD2C8;
+--teal:#17604E; --teal-light:#E3EFE9; --gold:#B7791F; --gold-bg:#FBF0D3;
+--red:#9C2B1B; --red-bg:#FCE9E5; --shadow:0 20px 50px rgba(20,32,27,.14);
+--radius:20px;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#0D1310; --bg2:#111A16; --surface:#18221D; --surface2:#1E2A24;
+--ink:#EDEADF; --ink2:#C9CFC6; --muted:#8FA398; --line:#2E3D35;
+--teal:#5BC2A3; --teal-light:#1B2E28; --gold:#E2B44A; --gold-bg:#2C2410;
+--red:#FF9A86; --red-bg:#2E1A16; --shadow:0 20px 50px rgba(0,0,0,.45);
+}
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+button{font-family:inherit;min-height:44px;min-width:44px;cursor:pointer}
+a{color:var(--teal);text-underline-offset:3px}
+
+/* progress */
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:5px;background:var(--line);z-index:50}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:7.69%;transition:width.45s cubic-bezier(.22,1,.36,1)}
+.topbar{position:fixed;top:5px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;pointer-events:none}
+.topbar.brand{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--muted)}
+.topbar.counter{font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;background:var(--surface);border:1px solid var(--line);padding:6px 14px;border-radius:999px;pointer-events:auto;box-shadow:var(--shadow)}
+.topbar.counter b{color:var(--gold);font-size:16px}
+
+/* deck */
+.viewport{position:fixed;inset:0;overflow:hidden}
+.track{display:flex;height:100%;transition:transform.55s cubic-bezier(.22,1,.36,1)}
+.slide{flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;padding:64px 20px 110px;scrollbar-width:thin}
+.slide-inner{max-width:1080px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;position:relative}
+.ghost{position:absolute;top:-18px;right:0;font-family:"Noto Serif TC",serif;font-size:clamp(90px,16vw,180px);font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line);opacity:.55;pointer-events:none;user-select:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.22em;font-weight:900;color:var(--teal);text-transform:uppercase;margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--gold);display:inline-block}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0}
+h1{font-size:clamp(42px,7.5vw,84px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(30px,5vw,52px);font-weight:900;letter-spacing:-.01em;margin-bottom:14px}
+h2 em{font-style:normal;color:var(--teal);box-shadow:inset 0 -12px 0 var(--teal-light)}
+.lead{font-size:clamp(16px,2.2vw,20px);line-height:1.8;color:var(--ink2);max-width:720px}
+.lead strong{color:var(--ink)}
+p{line-height:1.75;color:var(--ink2)}
+.small{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* cover */
+.cover-badge{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.pill{font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.pill.gold{background:var(--gold-bg);border-color:transparent;color:var(--gold)}
+.cover-title span{display:block}
+.cover-title.accent{color:var(--teal)}
+.cover-sub{margin-top:20px;font-size:clamp(17px,2.4vw,22px);line-height:1.7;color:var(--ink2);max-width:760px}
+.cover-sub strong{color:var(--ink);background:linear-gradient(transparent 62%, var(--gold-bg) 62%)}
+.cover-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.meta-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;min-width:150px;flex:1}
+.meta-card b{display:block;font-family:"Noto Serif TC",serif;font-size:28px;line-height:1}
+.meta-card span{font-size:12px;color:var(--muted);letter-spacing:.08em;font-weight:700}
+.hint{margin-top:22px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--surface);font-size:12px;font-weight:700;color:var(--ink)}
+
+/* chain diagram */
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0 8px}
+.chain-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 14px;position:relative}
+.chain-item:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);z-index:2;width:22px;height:22px;background:var(--gold);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.chain-item.num{font-size:11px;letter-spacing:.15em;font-weight:900;color:var(--gold)}
+.chain-item h3{margin:6px 0 6px;font-size:17px}
+.chain-item p{margin:0;font-size:13px;line-height:1.6}
+.chain-item.hl{background:var(--teal);border-color:var(--teal);color:#fff}
+.chain-item.hl p{color:#D9EFE7}.chain-item.hl.num{color:#F5D67A}
+@media(prefers-color-scheme:dark){.chain-item.hl{color:#0D1310}.chain-item.hl p{color:#17382E}}
+.judge-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.judge{background:var(--surface2);border-radius:12px;padding:13px}
+.judge b{display:block;font-size:22px;font-family:"Noto Serif TC",serif;color:var(--teal)}
+.judge span{font-size:13px;line-height:1.5;color:var(--ink2)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 16px}
+.step.n{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;margin-bottom:12px}
+.step:nth-child(2).n{background:var(--teal);color:#fff}.step:nth-child(4).n{background:var(--gold);color:#fff}
+.step h3{margin:0 0 8px;font-size:16px;line-height:1.4}
+.step p{margin:0;font-size:13px;line-height:1.65}
+.callout{margin-top:20px;background:var(--gold-bg);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.callout.ico{font-size:22px;line-height:1}
+.callout p{margin:0;font-size:15px}
+.callout strong{color:var(--ink)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{margin:0 0 12px;font-size:19px;display:flex;align-items:center;gap:10px}
+.card h3.tag{font-size:11px;letter-spacing:.12em;background:var(--teal);color:#fff;padding:4px 8px;border-radius:999px}
+.card h3.tag.gold{background:var(--gold)}
+.card ul{margin:0;padding-left:20px;line-height:1.85;color:var(--ink2);font-size:15px}
+.card ul strong{color:var(--ink)}
+.formula{margin-top:16px;background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:24px 26px}
+@media(prefers-color-scheme:dark){.formula{background:#EDEADF;color:#14201B}}
+.formula.label{font-size:11px;letter-spacing:.2em;font-weight:900;opacity:.65;margin-bottom:10px}
+.formula p{margin:0;font-family:"Noto Serif TC",serif;font-size:clamp(17px,2.6vw,23px);line-height:1.65;color:inherit;font-weight:700}
+.formula mark{background:var(--gold);color:#14201B;padding:1px 5px;border-radius:4px}
+
+.template{background:var(--surface);border:1px dashed var(--teal);border-radius:var(--radius);padding:22px 24px;margin-top:16px}
+.template p{margin:0;font-size:16px;line-height:1.9}
+.template b{color:var(--teal)}
+.gap-flow{display:flex;align-items:stretch;gap:10px;margin-top:20px;flex-wrap:wrap}
+.gap-flow div{flex:1;min-width:130px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.gap-flow div b{display:block;font-size:15px;margin-bottom:4px}
+.gap-flow div span{font-size:12px;color:var(--muted)}
+.gap-flow.arr{align-self:center;font-size:20px;color:var(--gold);font-weight:900;flex:0 0 auto;min-width:auto;background:none;border:none;padding:0}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.trio.card{padding:20px}
+.trio.big{font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;color:var(--teal)}
+.check-sentence{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--teal-light);font-size:15px;line-height:1.7}
+.check-sentence strong{color:var(--ink)}
+
+/* 8 elements */
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.el{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.el.no{font-family:"Noto Serif TC",serif;font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.1em}
+.el h3{margin:7px 0 7px;font-size:17px}
+.el p{margin:0;font-size:13px;line-height:1.65}
+
+/* structure */
+.struct-wrap{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center;margin-top:10px}
+.donut-wrap{text-align:center}
+.donut{width:260px;height:260px;max-width:70vw}
+.legend{display:grid;gap:10px}
+.legend-row{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dot{width:14px;height:14px;border-radius:4px}
+.legend-row b{font-size:15px}.legend-row span{font-size:13px;color:var(--muted);display:block;line-height:1.5}
+.legend-row.pct{font-family:"Noto Serif TC",serif;font-weight:900;font-size:20px}
+
+.phase-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:14px;margin-top:20px}
+.phase{border-radius:var(--radius);padding:24px;border:1px solid var(--line);background:var(--surface)}
+.phase.main{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media(prefers-color-scheme:dark){.phase.main{color:#0D1310}.phase.main p,.phase.main li{color:#17382E}.phase.main.phase-head span{color:#17382E}}
+.phase.main p,.phase.main li{color:#DDEEE8}
+.phase-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.phase-head h3{margin:0;font-size:20px}
+.phase-head span{font-size:13px;font-weight:700;opacity:.75}
+.phase ul{margin:0;padding-left:19px;line-height:1.8;font-size:14.5px;color:var(--ink2)}
+.modules{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.modules span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25)}
+@media(prefers-color-scheme:dark){.modules span{background:rgba(0,0,0,.12);border-color:rgba(0,0,0,.15)}}
+
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14.5px}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;line-height:1.65}
+th{background:var(--surface2);font-size:12px;letter-spacing:.1em;color:var(--muted)}
+tr:not(:last-child) td{border-bottom:1px solid var(--line)}
+td:first-child{font-weight:700;white-space:nowrap;color:var(--ink)}
+td{color:var(--ink2)}
+
+/* mistakes */
+.mistakes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.mistake{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;align-items:flex-start}
+.mistake.x{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--red-bg);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;margin-top:1px}
+.mistake b{display:block;font-size:15px;margin-bottom:2px}
+.mistake span{font-size:13px;color:var(--muted);line-height:1.55;display:block}
+.top3{margin-top:14px;background:var(--red-bg);border-radius:14px;padding:14px 18px;font-size:14.5px;line-height:1.7}
+.top3 strong{color:var(--red)}
+
+/* checklist */
+.checklist{columns:2;column-gap:14px;margin-top:20px}
+.check-item{break-inside:avoid;display:flex;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.6;color:var(--ink2)}
+.check-item::before{content:"✓";flex:0 0 24px;width:24px;height:24px;border-radius:7px;background:var(--teal-light);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;margin-top:1px}
+.check-item strong{color:var(--ink)}
+
+/* conclusion */
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;counter-reset:q}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.q::before{counter-increment:q;content:"Q" counter(q);font-family:"Noto Serif TC",serif;font-weight:900;color:var(--gold);font-size:14px;letter-spacing:.1em;display:block;margin-bottom:8px}
+.q p{margin:0;font-family:"Noto Serif TC",serif;font-weight:700;font-size:17px;line-height:1.55;color:var(--ink)}
+.final-line{margin-top:22px;text-align:center;padding:26px 20px;border-radius:var(--radius);background:var(--ink);color:var(--bg)}
+@media(prefers-color-scheme:dark){.final-line{background:#EDEADF;color:#14201B}}
+.final-line p{margin:0;color:inherit;font-size:clamp(16px,2.4vw,20px);line-height:1.8}
+.final-line strong{color:var(--gold)}
+@media(prefers-color-scheme:dark){.final-line strong{color:var(--teal)}}
+.sources{margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.8;text-align:center}
+
+/* controls */
+.controls{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));background:linear-gradient(transparent, var(--bg) 38%);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:15px;box-shadow:var(--shadow);min-height:48px}
+.nav-btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav-btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:46vw}
+.dot-btn{width:36px;height:36px;min-width:36px;min-height:36px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;padding:0}
+.dot-btn i{width:8px;height:8px;border-radius:999px;background:var(--muted);opacity:.45;display:block;transition:all.3s}
+.dot-btn.active i{width:26px;background:var(--teal);opacity:1}
+.slide-label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-align:center;margin-top:2px}
+
+@media (max-width:900px){
+.chain,.steps{grid-template-columns:1fr 1fr}
+.chain-item:not(:last-child)::after{display:none}
+.judge-grid{grid-template-columns:1fr 1fr}
+.grid8{grid-template-columns:1fr 1fr}
+.struct-wrap{grid-template-columns:1fr}
+.donut-wrap{order:-1}
+.six{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+.slide{padding:58px 16px 132px}
+.hint{display:none}
+.two-col,.phase-grid,.mistakes{grid-template-columns:1fr}
+.checklist{columns:1}
+.six,.chain,.steps,.grid8{grid-template-columns:1fr}
+.dots{display:none}
+.topbar.brand{display:none}
+td:first-child{white-space:normal}
+th,td{padding:11px 12px;font-size:13.5px}
+}
+@media print{
+body{overflow:visible}.viewport{position:static}.track{display:block;transform:none!important}
+.slide{height:auto;overflow:visible;padding:28px 10px;page-break-after:always}
+.controls,.topbar,.progress-wrap{display:none}
+}
+@media (prefers-reduced-motion: reduce){.track,.progress-bar{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<div class="topbar">
+<div class="brand">STUDY PLAN · WRITING GUIDE</div>
+<div class="counter"><b id="curNum">01</b> / <span id="totalNum">13</span></div>
+</div>
+
+<div class="viewport">
+<div class="track" id="track">
+
+<!-- 1 COVER -->
+<section class="slide" aria-label="封面">
+<div class="slide-inner">
+<div class="cover-badge"><span class="pill gold">✎ 備審資料 · 讀書計畫</span><span class="pill">依「學習歷程檔案」141 則收存融會整理</span></div>
+<h1 class="cover-title"><span>讀書計畫</span><span class="accent">撰寫指南</span></h1>
+<p class="cover-sub">不是課程與活動的清單，而是一條<strong>有因果關係的成長路徑</strong>——從真實經驗出發，經過能力缺口與校系資源，一路通往明確的職涯方向。</p>
+<div class="cover-meta">
+<div class="meta-card"><span>核心方法</span><b>以終為始</b></div>
+<div class="meta-card"><span>文章架構</span><b>近 · 中 · 遠程</b></div>
+<div class="meta-card"><span>必要資訊</span><b>8 大要素</b></div>
+<div class="meta-card"><span>避坑清單</span><b>10 個錯誤</b></div>
+</div>
+<p class="hint">使用 <span class="key">←</span> <span class="key">→</span> 方向鍵、點按下方按鈕，或在手機上左右滑動翻頁</p>
+</div>
+</section>
+
+<!-- 2 CORE -->
+<section class="slide" aria-label="核心論點">
+<div class="slide-inner">
+<div class="ghost">01</div>
+<div class="kicker">Core Thesis · 核心論點</div>
+<h2>教授看的不是你想做多少事，<br>而是這條路<em>通不通</em></h2>
+<div class="chain">
+<div class="chain-item"><div class="num">STEP A</div><h3>過去經驗</h3><p>真實做過的事，證明興趣與能力不是空話。</p></div>
+<div class="chain-item hl"><div class="num">STEP B</div><h3>能力缺口</h3><p>經驗暴露的不足，是整份計畫的發動機。</p></div>
+<div class="chain-item"><div class="num">STEP C</div><h3>校系資源</h3><p>目標校系的課程與制度，正好能補足缺口。</p></div>
+<div class="chain-item"><div class="num">STEP D</div><h3>四年安排</h3><p>有先後順序地累積能力，而非堆砌願望。</p></div>
+<div class="chain-item"><div class="num">STEP E</div><h3>職涯方向</h3><p>明確但保留彈性——畢業後成為什麼樣的人。</p></div>
+</div>
+<p class="lead" style="margin-top:14px">審查時，教授心裡其實在問五個問題：</p>
+<div class="judge-grid">
+<div class="judge"><b>01</b><span>你為什麼讀這個科系？</span></div>
+<div class="judge"><b>02</b><span>你了解這個校系能給你什麼嗎？</span></div>
+<div class="judge"><b>03</b><span>計畫具體、可行、有順序嗎？</span></div>
+<div class="judge"><b>04</b><span>畢業後，你準備成為什麼樣的人？</span></div>
+<div class="judge"><b>05</b><span>前面的安排，真能把你帶到那裡嗎？</span></div>
+</div>
+</div>
+</section>
+
+<!-- 3 FIVE STEPS OVERVIEW -->
+<section class="slide" aria-label="下筆前五步驟總覽">
+<div class="slide-inner">
+<div class="ghost">02</div>
+<div class="kicker">Before Writing · 下筆之前</div>
+<h2>動筆前，先完成<em>五個步驟</em></h2>
+<p class="lead">多數人寫不好，是因為一開始就坐下來寫。正確順序是先查、先想、先倒推——寫，只是最後的輸出。</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>確認校系要求</h3><p>先查簡章與指引，不要先寫通用版再換校名。</p></div>
+<div class="step"><div class="n">2</div><h3>找出主線</h3><p>擅長 × 喜愛 × 關心的交集，濃縮成一句話。</p></div>
+<div class="step"><div class="n">3</div><h3>找出能力缺口</h3><p>從真實經驗中，找出你還缺什麼能力。</p></div>
+<div class="step"><div class="n">4</div><h3>以終為始倒推</h3><p>從職涯角色往回推課程與經驗，刪掉無關願望。</p></div>
+<div class="step"><div class="n">5</div><h3>理由—行動—成果</h3><p>每一項安排，都要能說清為什麼、做什麼、留下什麼。</p></div>
+</div>
+<div class="callout"><div class="ico">⚠</div><p><strong>最常見的浪費：</strong>一份計畫換掉校名就投遍所有學校。不同校系的格式、字數與重視能力差異很大，課程名稱與開課年級也必須實際查證，不能憑印象或抄別校課表。</p></div>
+</div>
+</section>
+
+<!-- 4 STEP 1-2 -->
+<section class="slide" aria-label="步驟一與二">
+<div class="slide-inner">
+<div class="ghost">03</div>
+<div class="kicker">Steps 01–02 · 查要求、定主線</div>
+<h2>先確認規則，<br>再把主線<em>濃縮成一句話</em></h2>
+<div class="two-col">
+<div class="card">
+<h3><span class="tag">STEP 01</span> 確認校系要求</h3>
+<ul>
+<li>是<strong>獨立文件</strong>，還是自述中的「Q：未來學習計畫與生涯規劃」？</li>
+<li><strong>字數／頁數上限</strong>是多少？</li>
+<li>是否指定要寫<strong>近程、中程、遠程</strong>？</li>
+<li>校系重視的<strong>修課領域、能力與特質</strong>是什麼？</li>
+<li>課程名稱、開課年級、必選修與<strong>先修條件</strong>是否查證？</li>
+</ul>
+</div>
+<div class="card">
+<h3><span class="tag gold">STEP 02</span> 找出一條主線</h3>
+<ul>
+<li><strong>擅長什麼</strong>——哪些能力已有成果證明？</li>
+<li><strong>喜愛什麼</strong>——哪些主題願意長期投入？</li>
+<li><strong>關心什麼</strong>——想解決什麼問題、為誰創造價值？</li>
+</ul>
+<p style="margin:12px 0 0;font-size:14.5px">三者的交集，就是主線。不必華麗，但必須同時回答「讀什麼、學什麼、為什麼、將來做什麼」。</p>
+</div>
+</div>
+<div class="formula">
+<div class="label">主線句型 · ONE-SENTENCE THESIS</div>
+<p>我希望透過 <mark>科系專業</mark>，培養 <mark>核心能力</mark>，未來在 <mark>場域</mark> 解決 <mark>具體問題</mark>，成為 <mark>職業角色</mark>。</p>
+</div>
+<p class="small" style="margin-top:12px">延伸參考：<a href="https://www.minghuiedu.com/articles/application-study-plan" target="_blank" rel="noopener">《個申讀書計畫怎麼寫：從能力缺口接到近、中、遠程》</a></p>
+</div>
+</section>
+
+<!-- 5 STEP 3 GAP -->
+<section class="slide" aria-label="步驟三能力缺口">
+<div class="slide-inner">
+<div class="ghost">04</div>
+<div class="kicker">Step 03 · 能力缺口</div>
+<h2>不要只寫「我很有興趣」，<br>要寫出<em>你缺什麼</em></h2>
+<p class="lead">挑一至三段真實經驗，依序整理：<strong>做了什麼 → 遇到什麼困難 → 如何行動 → 結果如何 → 發現自己還缺什麼</strong>。先有經驗，再有問題，最後才有選系與修課的理由。</p>
+<div class="gap-flow">
+<div><b>具體經驗</b><span>真實做過的事</span></div><div class="arr">→</div>
+<div><b>困難與限制</b><span>卡在哪裡</span></div><div class="arr">→</div>
+<div><b>行動與結果</b><span>如何應對</span></div><div class="arr">→</div>
+<div><b>能力缺口</b><span>還缺什麼</span></div><div class="arr">→</div>
+<div><b>選系理由</b><span>為何需要大學</span></div>
+</div>
+<div class="template">
+<p>在 <b></b> 中，我發現自己能完成 <b></b>，但面對 <b></b> 時，缺乏 <b></b>。因此，我希望進入 <b></b>，系統學習 <b></b>，補足這項缺口。</p>
+</div>
+<div class="callout"><div class="ico">💡</div><p><strong>承認缺口不是示弱。</strong>它證明你知道為什麼需要大學教育、知道自己要補什麼——這正是後面所有課程安排的理由來源。</p></div>
+</div>
+</section>
+
+<!-- 6 STEP 4-5 -->
+<section class="slide" aria-label="步驟四與五">
+<div class="slide-inner">
+<div class="ghost">05</div>
+<div class="kicker">Steps 04–05 · 倒推與驗證</div>
+<h2>從終點<em>倒推</em>，<br>每一項都要過三關</h2>
+<div class="formula" style="margin-top:6px">
+<div class="label">倒推順序 · WORK BACKWARDS</div>
+<p>遠程職涯角色 → 所需核心能力 → 大學課程與經驗 → 入學前準備</p>
+</div>
+<p style="margin-top:16px">先把交換、雙主修、輔系、實習、研究、競賽、研究所等想法全部列出，再逐項盤問：它培養哪項必要能力？為什麼在此階段？與校系何關？負擔是否可行？完成後留下什麼成果？<strong style="color:var(--ink)">答不出來的，就是願望清單，刪掉。</strong></p>
+<div class="trio">
+<div class="card"><div class="big">理由</div><p style="margin:6px 0 0;font-size:14px">為什麼做？與能力缺口或職涯目標有什麼關係。</p></div>
+<div class="card"><div class="big">行動</div><p style="margin:6px 0 0;font-size:14px">具體修什麼課、參加什麼計畫、使用什麼資源。</p></div>
+<div class="card"><div class="big">成果</div><p style="margin:6px 0 0;font-size:14px">留下什麼作品、能力、資格或經驗，可供檢核。</p></div>
+</div>
+<div class="template">
+<p>為了補足 <b></b>，我計畫在 <b></b> 修習 <b></b>，並透過 <b></b> 實際應用；預期完成 <b></b>，作為進入 <b></b> 的基礎。</p>
+</div>
+<p style="margin-top:12px;font-size:14.5px">只有行動沒有理由，是清單；只有理由沒有行動，是口號；沒有成果，就無法判斷計畫能否執行。</p>
+</div>
+</section>
+
+<!-- 7 EIGHT ELEMENTS -->
+<section class="slide" aria-label="八大必要資訊">
+<div class="slide-inner">
+<div class="ghost">06</div>
+<div class="kicker">Must-Have · 必要資訊</div>
+<h2>一份完整計畫，<em>八類資訊</em>缺一不可</h2>
+<div class="grid8">
+<div class="el"><div class="no">01</div><h3>目標定位</h3><p>想成為什麼樣的專業工作者、解決什麼問題——全篇的終點與篩選標準。</p></div>
+<div class="el"><div class="no">02</div><h3>經驗證據</h3><p>一至三段真實經驗：困難、行動、結果與反思，而非活動名稱列表。</p></div>
+<div class="el"><div class="no">03</div><h3>能力缺口</h3><p>誠實指出不足，證明你知道為何需要大學、要補什麼。</p></div>
+<div class="el"><div class="no">04</div><h3>選系理由</h3><p>科系的核心知識與訓練如何對應目標——不是「課程多元、師資優秀」。</p></div>
+<div class="el"><div class="no">05</div><h3>選校理由</h3><p>點名該校系真正的課程、實驗室、實習或學程，並說明如何使用。</p></div>
+<div class="el"><div class="no">06</div><h3>分階段安排</h3><p>入學前、大學期間、畢業後——每階段有目標、行動與預期成果。</p></div>
+<div class="el"><div class="no">07</div><h3>職涯連結</h3><p>所學如何轉化為工作能力與社會貢獻，不只列一串職稱。</p></div>
+<div class="el"><div class="no">08</div><h3>可行性與調整</h3><p>時間順序、先修關係、修課負擔都合理，並保留調整空間。</p></div>
+</div>
+<div class="callout"><div class="ico">✦</div><p><strong>客製化檢驗：</strong>把內文換成另一所學校還能成立，就不算客製化。選校理由必須是「只有這間學校才寫得出來」的內容。</p></div>
+</div>
+</section>
+
+<!-- 8 STRUCTURE -->
+<section class="slide" aria-label="文章架構">
+<div class="slide-inner">
+<div class="ghost">07</div>
+<div class="kicker">Structure · 建議架構</div>
+<h2>篇幅怎麼分配？<em>中程是主體</em></h2>
+<div class="struct-wrap">
+<div class="donut-wrap">
+<svg class="donut" viewBox="0 0 200 200" role="img" aria-label="篇幅分配圓環圖：中程計畫 40%，已有基礎 15%，近程 15%，遠程 15%，開頭 10%，結尾 5%">
+<circle cx="100" cy="100" r="78" fill="none" stroke="var(--line)" stroke-width="26"/>
+<!-- circumference = 490.1; segments: 40%=196, 15%=73.5 x3, 10%=49, 5%=24.5 -->
+<circle cx="100" cy="100" r="78" fill="none" stroke="#17604E" stroke-width="26" stroke-dasharray="196 294.1" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="78" fill="none" stroke="#5BC2A3" stroke-width="26" stroke-dasharray="73.5 416.6" stroke-dashoffset="-196" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="78" fill="none" stroke="#B7791F" stroke-width="26" stroke-dasharray="73.5 416.6" stroke-dashoffset="-269.5" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="78" fill="none" stroke="#7A8B7F" stroke-width="26" stroke-dasharray="73.5 416.6" stroke-dashoffset="-343" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="78" fill="none" stroke="#14201B" stroke-width="26" stroke-dasharray="49 441.1" stroke-dashoffset="-416.5" transform="rotate(-90 100 100)" opacity=".85"/>
+<circle cx="100" cy="100" r="78" fill="none" stroke="#CBD2C8" stroke-width="26" stroke-dasharray="24.5 465.6" stroke-dashoffset="-465.5" transform="rotate(-90 100 100)"/>
+<text x="100" y="94" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="30" fill="var(--ink)">40%</text>
+<text x="100" y="118" text-anchor="middle" font-size="12" fill="var(--muted)">中程 · 主體</text>
+</svg>
+<p class="small">校系若有指定格式，以校系規定為準。</p>
+</div>
+<div class="legend">
+<div class="legend-row"><span class="dot" style="background:#14201B"></span><div><b>開頭</b><span>用問題或經驗建立主線，不用「我從小就喜歡……」</span></div><span class="pct">10%</span></div>
+<div class="legend-row"><span class="dot" style="background:#7A8B7F"></span><div><b>已有基礎與能力缺口</b><span>讓後面的課程安排有理由，而不是突然開始列課名</span></div><span class="pct">15%</span></div>
+<div class="legend-row"><span class="dot" style="background:#5BC2A3"></span><div><b>近程計畫</b><span>入學前至大一：銜接準備，具體到行動與檢核方式</span></div><span class="pct">15%</span></div>
+<div class="legend-row"><span class="dot" style="background:#17604E"></span><div><b>中程計畫</b><span>大二至大四：二至三個能力模組，從基礎走到進階與實作</span></div><span class="pct">40%</span></div>
+<div class="legend-row"><span class="dot" style="background:#B7791F"></span><div><b>遠程計畫</b><span>畢業後三至五年：方向明確，但保留確認與調整的空間</span></div><span class="pct">15%</span></div>
+<div class="legend-row"><span class="dot" style="background:#CBD2C8"></span><div><b>結尾</b><span>回收主線，不要重複「希望貴校錄取我」</span></div><span class="pct">5%</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 9 NEAR + MID -->
+<section class="slide" aria-label="近程與中程">
+<div class="slide-inner">
+<div class="ghost">08</div>
+<div class="kicker">Near &amp; Mid Term · 近程與中程</div>
+<h2>近程打基礎，<em>中程見真章</em></h2>
+<div class="phase-grid">
+<div class="phase">
+<div class="phase-head"><h3>近程 · 入學前至大一</h3><span>約 15%</span></div>
+<ul>
+<li>補強基礎學科、閱讀入門書籍或文獻</li>
+<li>提升語言、寫作、程式、實驗或研究工具能力</li>
+<li>了解系上課程地圖與修課順序</li>
+<li>建立時間管理與自主學習習慣</li>
+</ul>
+<p style="font-size:13.5px;margin:12px 0 0">不要只寫「加強英文」——寫明方式、頻率與目標程度；但數字必須是自己真的做得到的。</p>
+</div>
+<div class="phase main">
+<div class="phase-head"><h3>中程 · 大學二至四年</h3><span>約 40% · 全篇主體</span></div>
+<p style="margin:0 0 6px;font-size:14.5px">不要抄完整課表。只挑最能支撐目標的<strong>二至三個能力模組</strong>，逐一說明：為什麼選、順序如何、如何從課堂走到專題／實習／真實問題、畢業時累積出什麼。</p>
+<div class="modules"><span>專業核心能力</span><span>研究或實作能力</span><span>跨領域整合能力</span><span>溝通 · 倫理 · 社會理解</span></div>
+<p style="font-size:13.5px;margin:12px 0 0">中程計畫不是「修完哪些學分」，而是選課理由與未來目標的關係。</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 10 FAR + CAREER TABLE -->
+<section class="slide" aria-label="遠程與職涯連結">
+<div class="slide-inner">
+<div class="ghost">09</div>
+<div class="kicker">Far Term &amp; Career · 遠程與職涯連結</div>
+<h2>職涯不能只在<em>最後一段</em>突然出現</h2>
+<p class="lead" style="font-size:16.5px">遠程計畫（約 15%）寫畢業後三至五年的暫定方向：進入哪類場域、做什麼工作、是否攻讀研究所或專業訓練。方向明確，但不必假裝人生已定案——呈現方向感與學習者姿態，比斬釘截鐵更可信。</p>
+<table>
+<thead><tr><th>階段</th><th>要回答的問題</th><th>應留下的成果</th></tr></thead>
+<tbody>
+<tr><td>入學前</td><td>是否具備銜接大學課程的基礎？</td><td>基礎知識、語言或工具能力</td></tr>
+<tr><td>大一、大二</td><td>是否建立專業核心概念？</td><td>核心課程成果、學習方法</td></tr>
+<tr><td>大三、大四</td><td>能否把知識用於研究或實務？</td><td>專題、實習、作品、研究經驗</td></tr>
+<tr><td>畢業後</td><td>能否進入目標場域並持續成長？</td><td>職涯定位、進修或專業訓練方向</td></tr>
+</tbody>
+</table>
+<div class="check-sentence">每一項安排都套用這句檢查：<strong>「這項安排培養的，將在未來中用於。」</strong>寫不出這句話，該項目可能與主線無關。</div>
+</div>
+</section>
+
+<!-- 11 MISTAKES -->
+<section class="slide" aria-label="常見錯誤">
+<div class="slide-inner">
+<div class="ghost">10</div>
+<div class="kicker">Common Mistakes · 常見錯誤</div>
+<h2>最傷說服力的<em>十個錯誤</em></h2>
+<div class="mistakes">
+<div class="mistake"><span class="x">✕</span><div><b>流水帳</b><span>從小學寫到高中，教授看不出主線。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>只寫成果</b><span>只展示獎項與活動，不寫困難、思考與成長。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>動機空泛</b><span>只寫「有興趣」「有前途」「想幫助別人」。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>抄課表</b><span>列很多課程，卻不說為什麼選、如何銜接。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>願望堆砌</b><span>交換、雙主修、實習、研究所全塞，彼此無關。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>校系不客製</b><span>換掉校名系名，整篇仍可直接套用。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>計畫不可行</b><span>年級、學分、先修或申請資格明顯錯誤。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>職涯只列職稱</b><span>寫了想當什麼，沒說大學要累積什麼能力。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>形容詞沒證據</b><span>自稱細心、抗壓、具領導力，卻沒有具體事件。</span></div></div>
+<div class="mistake"><span class="x">✕</span><div><b>目標過度僵硬</b><span>未來寫得毫無調整空間，顯得缺乏探索與反思。</span></div></div>
+</div>
+<div class="top3">收存資料明確點名的<strong>三大盲點：流水帳、只寫成果、動機空泛</strong>——初稿完成後，先檢查自己有沒有踩中這三個。</div>
+</div>
+</section>
+
+<!-- 12 CHECKLIST -->
+<section class="slide" aria-label="交稿檢查清單">
+<div class="slide-inner">
+<div class="ghost">11</div>
+<div class="kicker">Final Check · 交稿前檢查</div>
+<h2>交稿前，<em>逐項勾完</em>這十三題</h2>
+<div class="checklist">
+<div class="check-item">第一句是否能看出我的<strong>主線</strong>？</div>
+<div class="check-item">目標是否具體到<strong>專業角色、場域或問題</strong>？</div>
+<div class="check-item">是否有<strong>真實經驗</strong>證明興趣與能力？</div>
+<div class="check-item">是否誠實指出目前的<strong>能力缺口</strong>？</div>
+<div class="check-item">每門課、每項活動是否都有<strong>選擇理由</strong>？</div>
+<div class="check-item">是否點名目標校系的<strong>具體課程或資源</strong>？</div>
+<div class="check-item">近、中、遠程是否有<strong>先後邏輯</strong>？</div>
+<div class="check-item">每個階段是否有<strong>可檢核的成果</strong>？</div>
+<div class="check-item">職涯方向是否由前面的學習安排<strong>自然導出</strong>？</div>
+<div class="check-item">是否刪除了與主線<strong>無關的願望</strong>？</div>
+<div class="check-item">課程名稱、年級、資格與校系資訊是否<strong>查證正確</strong>？</div>
+<div class="check-item">把校名換掉後文章還成立嗎？若是，<strong>客製化不足</strong>。</div>
+<div class="check-item">面試被追問任一項計畫，我能<strong>說明理由與做法</strong>嗎？</div>
+</div>
+</div>
+</section>
+
+<!-- 13 CONCLUSION -->
+<section class="slide" aria-label="結論">
+<div class="slide-inner">
+<div class="ghost">12</div>
+<div class="kicker">Conclusion · 結論</div>
+<h2>不要先問「寫哪些活動」，<br>先問<em>這六個問題</em></h2>
+<div class="six">
+<div class="q"><p>我想成為什麼樣的人？</p></div>
+<div class="q"><p>我已經有什麼證據與基礎？</p></div>
+<div class="q"><p>我還缺什麼能力？</p></div>
+<div class="q"><p>為什麼這個校系能補足缺口？</p></div>
+<div class="q"><p>我將依什麼順序學習與實踐？</p></div>
+<div class="q"><p>畢業後，這些能力要用到哪裡？</p></div>
+</div>
+<div class="final-line">
+<p>六個問題彼此連貫，計畫自然同時具備<strong>目標感、說服力與職涯連結</strong>。<br>近程、中程、遠程，只是呈現這條因果鏈的時間架構——<br>而不是把願望分裝進三個段落。</p>
+</div>
+<p class="sources">本簡報依「學習歷程檔案」空間 141 則收存融會整理，其中與讀書計畫直接相關 10 則，並交叉參照學習歷程自述、就讀動機、依學群／科系與常見錯誤等資料。參考：<a href="https://www.minghuiedu.com/articles/application-study-plan" target="_blank" rel="noopener">明慧文教〈個申讀書計畫怎麼寫〉</a>、<a href="https://www.threads.com/@tw_mba_voyage/post/Da4a399EUoJ" target="_blank" rel="noopener">Threads 讀書計畫整理</a>、<a href="https://www.threads.com/@su_wenlin/post/DWT2TuZk-m8" target="_blank" rel="noopener">〈備審三大盲點〉</a></p>
+</div>
+</section>
+
+</div>
+</div>
+
+<nav class="controls" aria-label="簡報導覽">
+<button class="nav-btn" id="prevBtn" type="button">← 上一頁</button>
+<div>
+<div class="dots" id="dots"></div>
+<div class="slide-label" id="slideLabel">封面</div>
+</div>
+<button class="nav-btn primary" id="nextBtn" type="button">下一頁 →</button>
+</nav>
+
+<script>
+(function(){
+var track = document.getElementById('track');
+var slides = track.children;
+var total = slides.length;
+var labels = ['封面','核心論點','下筆前五步驟','步驟 01–02','步驟 03 · 能力缺口','步驟 04–05','八大必要資訊','文章架構','近程與中程','遠程與職涯連結','十大常見錯誤','交稿檢查清單','結論'];
+var cur = 0;
+var prevBtn = document.getElementById('prevBtn');
+var nextBtn = document.getElementById('nextBtn');
+var bar = document.getElementById('progressBar');
+var curNum = document.getElementById('curNum');
+var labelEl = document.getElementById('slideLabel');
+document.getElementById('totalNum').textContent = ('0'+total).slice(-2);
+
+var dotsWrap = document.getElementById('dots');
+var dots = [];
+for (var i=0;i<total;i++){
+(function(idx){
+var b=document.createElement('button');
+b.type='button'; b.className='dot-btn'; b.setAttribute('aria-label','前往第 '+(idx+1)+' 頁：'+labels[idx]);
+b.innerHTML='<i></i>';
+b.addEventListener('click',function(){ goTo(idx);});
+dotsWrap.appendChild(b); dots.push(b);
+})(i);
+}
+
+function render(){
+track.style.transform = 'translateX(' + (-cur*100) + '%)';
+bar.style.width = ((cur+1)/total*100) + '%';
+curNum.textContent = ('0'+(cur+1)).slice(-2);
+labelEl.textContent = labels[cur];
+prevBtn.disabled = cur===0;
+nextBtn.disabled = cur===total-1;
+nextBtn.textContent = cur===total-1? '已是最後一頁': '下一頁 →';
+for (var j=0;j<dots.length;j++){ dots[j].classList.toggle('active', j===cur);}
+slides[cur].scrollTop = 0;
+}
+function goTo(n){ cur = Math.max(0, Math.min(total-1, n)); render();}
+prevBtn.addEventListener('click', function(){ goTo(cur-1);});
+nextBtn.addEventListener('click', function(){ goTo(cur+1);});
+
+document.addEventListener('keydown', function(e){
+if (e.key==='ArrowRight' || e.key===' ' || e.key==='PageDown'){ e.preventDefault(); goTo(cur+1);}
+else if (e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); goTo(cur-1);}
+else if (e.key==='Home'){ goTo(0);}
+else if (e.key==='End'){ goTo(total-1);}
+});
+
+var startX=null, startY=null;
+document.addEventListener('touchstart', function(e){
+if (e.touches.length===1){ startX=e.touches[0].clientX; startY=e.touches[0].clientY;}
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+if (startX===null) return;
+var dx = e.changedTouches[0].clientX - startX;
+var dy = e.changedTouches[0].clientY - startY;
+if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)*1.6){
+goTo(cur + (dx<0? 1: -1));
+}
+startX=null; startY=null;
+}, {passive:true});
+
+render();
+})();
+</script>
+</body>
+</html>
