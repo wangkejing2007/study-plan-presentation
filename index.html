@@ -31,8 +31,7 @@ a{color:var(--teal);text-underline-offset:3px}
 /* progress */
 .progress-wrap{position:fixed;top:0;left:0;right:0;height:5px;background:var(--line);z-index:50}
 .progress-bar{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:7.69%;transition:width.45s cubic-bezier(.22,1,.36,1)}
-.topbar{position:fixed;top:5px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;pointer-events:none}
-.topbar.brand{font-size:12px;letter-spacing:.18em;font-weight:700;color:var(--muted)}
+.topbar{position:fixed;top:5px;left:0;right:0;z-index:40;display:flex;justify-content:flex-end;align-items:center;padding:12px 20px;pointer-events:none}
 .topbar.counter{font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;background:var(--surface);border:1px solid var(--line);padding:6px 14px;border-radius:999px;pointer-events:auto;box-shadow:var(--shadow)}
 .topbar.counter b{color:var(--gold);font-size:16px}
 
@@ -214,7 +213,6 @@ td{color:var(--ink2)}
 .checklist{columns:1}
 .six,.chain,.steps,.grid8{grid-template-columns:1fr}
 .dots{display:none}
-.topbar.brand{display:none}
 td:first-child{white-space:normal}
 th,td{padding:11px 12px;font-size:13.5px}
 }
@@ -230,7 +228,6 @@ body{overflow:visible}.viewport{position:static}.track{display:block;transform:n
 
 <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 <div class="topbar">
-<div class="brand">STUDY PLAN · WRITING GUIDE</div>
 <div class="counter"><b id="curNum">01</b> / <span id="totalNum">13</span></div>
 </div>
 
